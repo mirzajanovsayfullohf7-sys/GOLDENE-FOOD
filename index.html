@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>GOLDEN FOOD | Premium Fast Food</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Til tanlash">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="#" class="logo" data-page="home">
+            <span>GOLDEN</span> FOOD
+        </a>
+
+        <button class="cart-button" data-page="cart" type="button">
+            <span data-i18n="cart">Savatcha</span>
+            <span id="cartCount">0</span>
+        </button>
+    </header>
+
+    <div class="language-menu" id="languageMenu">
+        <button type="button" onclick="changeLanguage('uz')">🇺🇿 O‘zbek</button>
+        <button type="button" onclick="changeLanguage('ru')">🇷🇺 Русский</button>
+        <button type="button" onclick="changeLanguage('ky')">🇰🇬 Кыргызча</button>
+    </div>
+
+    <main class="main-content">
+
+        <section class="page active" data-page="home" id="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-label" data-i18n="premium">PREMIUM FAST FOOD</span>
+                    <h1 data-i18n="heroTitle">TA'MI BOSHQA. SIFATI OLTIN.</h1>
+                    <p data-i18n="heroText">Eng mazali fast food siz uchun!</p>
+                    <button class="primary-button" data-page="menu" type="button" data-i18n="orderNow">
+                        Buyurtma berish
+                    </button>
+                </div>
+            </div>
+
+            <section class="categories-section">
+                <h2 class="section-title" data-i18n="categories">Kategoriyalar</h2>
+
+                <div class="categories">
+                    <button class="category-card" data-filter="Burger" type="button">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=85" alt="Burger">
+                        <span data-i18n="burger">Burger</span>
+                    </button>
+
+                    <button class="category-card" data-filter="Lavash" type="button">
+                        <img src="https://images.unsplash.com/photo-1662116765994-1e4200c43589?auto=format&fit=crop&w=500&q=85" alt="Lavash">
+                        <span data-i18n="lavash">Lavash</span>
+                    </button>
+
+                    <button class="category-card" data-filter="Fast food" type="button">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=85" alt="Fast food">
+                        <span data-i18n="fastFood">Fast food</span>
+                    </button>
+
+                    <button class="category-card" data-filter="Ichimlik" type="button">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=85" alt="Ichimlik">
+                        <span data-i18n="drinks">Ichimliklar</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="featured-section">
+                <h2 class="section-title" data-i18n="popular">Ommabop mahsulotlar</h2>
+                <div class="product-grid" id="homeProducts"></div>
+            </section>
+
+            <section class="promo-strip">
+                <h2 data-i18n="promoTitle">GOLDEN FOOD — mazali tanlov!</h2>
+                <p data-i18n="promoText">Sevimli taomingizni tanlang va buyurtma bering.</p>
+                <button class="primary-button" data-page="menu" type="button" data-i18n="viewMenu">
+                    Menyuni ko‘rish
+                </button>
+            </section>
+        </section>
+
+        <section class="page" data-page="menu" id="menu">
+            <div class="page-heading">
+                <h1 data-i18n="ourMenu">Bizning menyu</h1>
+                <p data-i18n="menuDescription">O‘zingiz yoqtirgan taomni tanlang.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="search" id="productSearch" placeholder="Mahsulot qidirish..." data-i18n-placeholder="searchPlaceholder">
+            </div>
+
+            <div class="menu-filters">
+                <button class="filter-button active" data-filter="all" type="button" data-i18n="all">Barchasi</button>
+                <button class="filter-button" data-filter="Burger" type="button" data-i18n="burger">Burger</button>
+                <button class="filter-button" data-filter="Lavash" type="button" data-i18n="lavash">Lavash</button>
+                <button class="filter-button" data-filter="Fast food" type="button" data-i18n="fastFood">Fast food</button>
+                <button class="filter-button" data-filter="Ichimlik" type="button" data-i18n="drinks">Ichimliklar</button>
+            </div>
+
+            <div class="product-grid" id="menuProducts"></div>
+        </section>
+
+        <section class="page" data-page="product" id="product">
+            <button class="back-button" data-page="menu" type="button" data-i18n="back">← Orqaga</button>
+            <div id="productDetails"></div>
+        </section>
+
+        <section class="page" data-page="cart" id="cart">
+            <div class="page-heading">
+                <h1 data-i18n="cartTitle">Savatcham</h1>
+                <p data-i18n="cartDescription">Tanlangan mahsulotlaringiz.</p>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span data-i18n="total">Jami:</span>
+                    <strong id="cartTotal">0 som</strong>
+                </div>
+
+                <button id="continueCheckout" class="primary-button full-button" type="button" data-i18n="continueOrder">
+                    Buyurtmani davom ettirish
+                </button>
+            </div>
+        </section>
+
+        <section class="page" data-page="delivery" id="delivery">
+            <div class="page-heading">
+                <h1 data-i18n="deliveryTitle">Yetkazib berish</h1>
+                <p data-i18n="deliveryDescription">Ma'lumotlaringizni kiriting.</p>
+            </div>
+
+            <form id="orderForm" class="order-form">
+                <label for="customerName" data-i18n="fullName">Ism va familiya</label>
+                <input type="text" id="customerName" name="name" placeholder="Ismingiz va familiyangiz" data-i18n-placeholder="namePlaceholder" required>
+
+                <label for="customerPhone" data-i18n="phone">Telefon raqami</label>
+                <input type="tel" id="customerPhone" name="phone" placeholder="+996..." required>
+
+                <label for="customerAddress" data-i18n="address">Yetkazib berish manzili</label>
+                <input type="text" id="customerAddress" name="address" placeholder="Manzilingizni kiriting" data-i18n-placeholder="addressPlaceholder" required>
+
+                <label for="customerNote" data-i18n="note">Qo‘shimcha izoh</label>
+                <textarea id="customerNote" name="note" placeholder="Buyurtma haqida izoh..." data-i18n-placeholder="notePlaceholder"></textarea>
+
+                <button class="primary-button full-button" type="submit" data-i18n="continue">Davom etish</button>
+            </form>
+        </section>
+
+        <section class="page" data-page="payment" id="payment">
+            <div class="page-heading">
+                <h1 data-i18n="paymentTitle">To‘lov turi</h1>
+                <p data-i18n="paymentDescription">To‘lov usulini tanlang.</p>
+            </div>
+
+            <div class="payment-options">
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Naqd pul" checked>
+                    <span data-i18n="cash">Naqd pul</span>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Bank kartasi">
+                    <span data-i18n="bankCard">Bank kartasi</span>
+                </label>
+            </div>
+
+            <button id="confirmOrder" class="primary-button full-button" type="button" data-i18n="confirmOrder">
+                Buyurtmani tasdiqlash
+            </button>
+        </section>
+
+        <section class="page" data-page="success" id="success">
+            <div class="success-content">
+                <div class="success-icon">✓</div>
+                <h1 data-i18n="successTitle">Buyurtmangiz qabul qilindi!</h1>
+                <p data-i18n="successText">GOLDEN FOOD xizmatidan foydalanganingiz uchun rahmat.</p>
+                <button class="primary-button" data-page="home" type="button" data-i18n="homeButton">Bosh sahifaga qaytish</button>
+            </div>
+        </section>
+
+        <section class="page" data-page="orders" id="orders">
+            <div class="page-heading">
+                <h1 data-i18n="myOrders">Buyurtmalarim</h1>
+                <p data-i18n="ordersDescription">Buyurtmalaringiz tarixi.</p>
+            </div>
+            <div id="ordersList"></div>
+        </section>
+
+        <section class="page" data-page="profile" id="profile">
+            <div class="page-heading">
+                <h1 data-i18n="myProfile">Mening profilim</h1>
+            </div>
+            <div id="profileInfo"></div>
+        </section>
+
+        <section class="page" data-page="promo" id="promo">
+            <div class="page-heading">
+                <h1 data-i18n="promotions">Aksiyalar</h1>
+                <p data-i18n="promotionsText">GOLDEN FOOD yangiliklari va takliflari.</p>
+            </div>
+            <div class="promo-content">
+                <h2 data-i18n="specialOffers">Maxsus takliflar</h2>
+                <p data-i18n="offersText">Mazali taomlarimizdan bahramand bo‘ling.</p>
+            </div>
+        </section>
+
+        <section class="page" data-page="tracking" id="tracking">
+            <div class="page-heading">
+                <h1 data-i18n="trackingTitle">Buyurtmani kuzatish</h1>
+                <p data-i18n="trackingText">Buyurtmangiz holatini tekshiring.</p>
+            </div>
+            <div id="deliveryMap"></div>
+        </section>
+
+        <section class="page" data-page="contact" id="contact">
+            <div class="page-heading">
+                <h1 data-i18n="contactTitle">Biz bilan bog‘laning</h1>
+                <p data-i18n="contactText">Savollaringiz bo‘lsa, bizga murojaat qiling.</p>
+            </div>
+
+            <div class="contact-card">
+                <h2 data-i18n="ourNumbers">RAQAMLARIMIZ</h2>
+                <p data-i18n="phoneContact">Telefon raqamimiz</p>
+                <a href="tel:+996000000000">+996 000 000 000</a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </section>
+
+        <section class="page" data-page="about" id="about">
+            <div class="page-heading">
+                <h1 data-i18n="aboutTitle">Biz haqimizda</h1>
+            </div>
+            <div class="about-content">
+                <h2>GOLDEN FOOD</h2>
+                <p data-i18n="aboutText">Biz sizga mazali fast food va qulay yetkazib berish xizmatini taklif qilamiz.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="golden-footer" id="footerContact">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <h2>GOLDEN <span>FOOD</span></h2>
+                <p>Ta'mi boshqa. Sifati oltin.</p>
+                <p>Eng mazali fast food siz uchun!</p>
+            </div>
+
+            <div class="footer-contact">
+                <h3>BIZ BILAN BOG‘LANING</h3>
+
+                <a class="contact-item" href="tel:+996XXXXXXXXX">
+                    <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Telefon">
+                    <span><strong>Telefon</strong><small>+996 XXX XXX XXX</small></span>
+                </a>
+
+                <a class="contact-item" href="https://t.me/USERNAME" target="_blank" rel="noopener">
+                    <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram">
+                    <span><strong>Telegram</strong><small>@USERNAME</small></span>
+                </a>
+
+                <a class="contact-item" href="https://wa.me/996XXXXXXXXX" target="_blank" rel="noopener">
+                    <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+                    <span><strong>WhatsApp</strong><small>Bizga yozing</small></span>
+                </a>
+
+                <a class="contact-item" href="https://instagram.com/USERNAME" target="_blank" rel="noopener">
+                    <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
+                    <span><strong>Instagram</strong><small>@USERNAME</small></span>
+                </a>
+            </div>
+
+            <div class="footer-about">
+                <h3>GOLDEN FOOD</h3>
+                <p>Sifatli, mazali va tez tayyorlanadigan fast food mahsulotlari.</p>
+                <a href="#" data-page="home" class="footer-home">Bosh sahifaga qaytish ↑</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="footerYear">2026</span> GOLDEN FOOD. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-modal-box">
+            <button class="modal-close" id="closeContactModal" type="button">×</button>
+
+            <h2>BOG‘LANISH</h2>
+            <p>Buyurtmangizni qaysi ilova orqali yubormoqchisiz?</p>
+
+            <a id="whatsappOrder" href="#" target="_blank" rel="noopener" class="modal-contact whatsapp">
+                <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+                WhatsApp
+            </a>
+
+            <a id="telegramOrder" href="#" target="_blank" rel="noopener" class="modal-contact telegram">
+                <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram">
+                Telegram
+            </a>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button data-page="home" type="button"><span data-i18n="home">Bosh sahifa</span></button>
+        <button data-page="menu" type="button"><span data-i18n="menu">Menyu</span></button>
+        <button data-page="cart" type="button"><span data-i18n="cart">Savatcha</span></button>
+        <!-- <button data-page="orders" type="button"><span data-i18n="orders">Buyurtmalar</span></button>
+        <button data-page="profile" type="button"><span data-i18n="profile">Profil</span></button> -->
+    </nav>
+
+    <div id="toast" class="toast"></div>
+
+</div>
+
+</body>
+</html>

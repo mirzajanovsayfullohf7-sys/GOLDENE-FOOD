@@ -1,0 +1,22 @@
+
+{
+  "site": {
+    "name": "GOLDEN FOOD",
+    "description": "Premium Fast Food Delivery",
+    "currency": "som",
+    "default_language": "uz",
+    "languages": ["uz", "ru", "ky"]
+  },
+  "categories": [
+    "Burger",
+    "Lavash",
+    "Fast food",
+    "Ichimlik"
+  ],
+  "settings": {
+    "delivery": true,
+    "cash_payment": true,
+    "bank_card_payment": false,
+    "telegram_notifications": true
+  }
+}
